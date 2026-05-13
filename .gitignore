@@ -1,0 +1,47 @@
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Python cache and environments
+__pycache__/
+*.pyc
+.env
+.venv/
+
+# Stata temporary and log files
+*.tmp
+*.bak
+*.smcl
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Raw input data
+Data/Input_data/*
+
+# Temporary train/test outputs
+Data/Temp_data/Train/*
+Data/Temp_data/Test/*
+
+# Large yearly text analysis outputs
+Data/Output_data/Text_analysis_data/Text_analysis_2021/*
+Data/Output_data/Text_analysis_data/Text_analysis_2022/*
+Data/Output_data/Text_analysis_data/Text_analysis_2023/*
+
+# Raw sampled datasets
+Data/Train_data/Train_data_raw/*
+Data/Test_data/Test_data_raw/*
+
+# Keep folder structure in Git
+!Data/Input_data/.gitkeep
+
+!Data/Temp_data/Train/.gitkeep
+!Data/Temp_data/Test/.gitkeep
+
+!Data/Output_data/Text_analysis_data/Text_analysis_2021/.gitkeep
+!Data/Output_data/Text_analysis_data/Text_analysis_2022/.gitkeep
+!Data/Output_data/Text_analysis_data/Text_analysis_2023/.gitkeep
+
+!Data/Train_data/Train_data_raw/.gitkeep
+!Data/Test_data/Test_data_raw/.gitkeep
