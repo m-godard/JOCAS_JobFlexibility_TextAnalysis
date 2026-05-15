@@ -44,7 +44,7 @@ Using Stata, we randomly sampled 300 observations from each daily file without r
 
 `Codes/Stata_Codes/Sampling_train.do`
 
-The sampled observations were then divided into nine training samples of 100 observations each and saved in:
+The sampled observations were then divided into nine Excel training samples of 100 observations each and saved in `.xlsx` format in:
 
 `Data/Train_data/Train_data_raw`
 
@@ -52,6 +52,41 @@ The organization of the training samples is summarized below:
 
 | Date | Training Samples |
 |---|---|
-| January 1st, 2020 | `sampled_train_1`  `sampled_train_4`  `sampled_train_7` |
-| January 2nd, 2020 | `sampled_train_2`  `sampled_train_5`  `sampled_train_8` |
-| January 3rd, 2020 | `sampled_train_3`  `sampled_train_6`  `sampled_train_9` |
+| January 1st, 2020 | `sampled_train_1.xlsx`  `sampled_train_4.xlsx`  `sampled_train_7.xlsx` |
+| January 2nd, 2020 | `sampled_train_2.xlsx`  `sampled_train_5.xlsx`  `sampled_train_8.xlsx` |
+| January 3rd, 2020 | `sampled_train_3.xlsx`  `sampled_train_6.xlsx`  `sampled_train_9.xlsx` |
+
+## 2. B) Sampling Ground Truth Data: Test Set
+
+The test dataset was constructed using the SSP Cloud to access the JOCAS database.
+
+A total of 600 job offers were randomly sampled from all available job platforms over the 2021–2023 period. The observations were divided into six unique samples of 100 observations each in `.xlsx` format.
+
+The temporal distribution of the sampled observations is as follows:
+
+- 32% from 2021
+- 39% from 2022
+- 29% from 2023
+
+The test samples are stored in the personal S3 bucket under:
+
+`Data/Test_data/Test_data_raw`
+
+with the following filenames:
+
+- `sampled_test_1.xlsx`
+- `sampled_test_2.xlsx`
+- `sampled_test_3.xlsx`
+- `sampled_test_4.xlsx`
+- `sampled_test_5.xlsx`
+- `sampled_test_6.xlsx`
+
+The Jupyter notebook used for the sampling procedure is available in:
+
+`Codes/Onyxia_Codes/sampling_test.ipynb`
+
+Lastly, the figure below summarizes the construction process of the ground truth dataset.
+
+### Figure 3. Ground Truth Data
+
+![Figure 3 placeholder](figures/figure3_ground_truth_data.png)
