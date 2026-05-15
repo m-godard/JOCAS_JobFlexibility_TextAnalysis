@@ -24,37 +24,45 @@ Using the `description_full` variable, we aim to systematically identify job off
 
 ![Figure 2 placeholder](figures/figure2_nonflexible_offer.png)
 
+---
+
 ## 2. A) Sampling Ground Truth Data: Training Set
 
 The ground truth training data was constructed from three CSV files:
 
-- `20200101_offers.csv`
-- `20200102_offers.csv`
-- `20200103_offers.csv`
+- [`20200101_offers.csv`](Data/Input_data/20200101_offers.csv)
+- [`20200102_offers.csv`](Data/Input_data/20200102_offers.csv)
+- [`20200103_offers.csv`](Data/Input_data/20200103_offers.csv)
 
 These files contain tabular data corresponding to web-scraped job advertisements in France for January 1st, 2nd, and 3rd, 2020, respectively. The job offers originate exclusively from the Pôle Emploi API.
 
-The original files are located in the directory `Data/Input_data`. For ease of processing, they were converted into Excel format within the same directory under the following names:
+The original files are located in:
 
-- `day1.xlsx`
-- `day2.xlsx`
-- `day3.xlsx`
+[`Data/Input_data`](Data/Input_data)
 
-Using Stata, we randomly sampled 300 observations from each daily file without replacement. The Stata do-file used for the sampling procedure is available in:
+For ease of processing, they were converted into Excel format within the same directory under the following names:
 
-`Codes/Stata_Codes/Sampling_train.do`
+- [`day1.xlsx`](Data/Input_data/day1.xlsx)
+- [`day2.xlsx`](Data/Input_data/day2.xlsx)
+- [`day3.xlsx`](Data/Input_data/day3.xlsx)
+
+Using Stata, we randomly sampled 300 observations from each daily file without replacement. The Stata do-file used for the sampling procedure is available here:
+
+[`Sampling_train.do`](Codes/Stata_Codes/Sampling_train.do)
 
 The sampled observations were then divided into nine Excel training samples of 100 observations each and saved in `.xlsx` format in:
 
-`Data/Train_data/Train_data_raw`
+[`Data/Train_data/Train_data_raw`](Data/Train_data/Train_data_raw)
 
 The organization of the training samples is summarized below:
 
 | Date | Training Samples |
 |---|---|
-| January 1st, 2020 | `sampled_train_1.xlsx`  `sampled_train_4.xlsx`  `sampled_train_7.xlsx` |
-| January 2nd, 2020 | `sampled_train_2.xlsx`  `sampled_train_5.xlsx`  `sampled_train_8.xlsx` |
-| January 3rd, 2020 | `sampled_train_3.xlsx`  `sampled_train_6.xlsx`  `sampled_train_9.xlsx` |
+| January 1st, 2020 | `sampled_train_1.xlsx` · `sampled_train_4.xlsx` · `sampled_train_7.xlsx` |
+| January 2nd, 2020 | `sampled_train_2.xlsx` · `sampled_train_5.xlsx` · `sampled_train_8.xlsx` |
+| January 3rd, 2020 | `sampled_train_3.xlsx` · `sampled_train_6.xlsx` · `sampled_train_9.xlsx` |
+
+---
 
 ## 2. B) Sampling Ground Truth Data: Test Set
 
@@ -70,7 +78,7 @@ The temporal distribution of the sampled observations is as follows:
 
 The test samples are stored in the personal S3 bucket under:
 
-`Data/Test_data/Test_data_raw`
+[`Data/Test_data/Test_data_raw`](Data/Test_data/Test_data_raw)
 
 with the following filenames:
 
@@ -81,9 +89,9 @@ with the following filenames:
 - `sampled_test_5.xlsx`
 - `sampled_test_6.xlsx`
 
-The Jupyter notebook used for the sampling procedure is available in:
+The Jupyter notebook used for the sampling procedure is available here:
 
-`Codes/Onyxia_Codes/sampling_test.ipynb`
+[`sampling_test.ipynb`](Codes/Onyxia_Codes/sampling_test.ipynb)
 
 Lastly, the figure below summarizes the construction process of the ground truth dataset.
 
