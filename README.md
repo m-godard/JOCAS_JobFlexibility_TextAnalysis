@@ -13,3 +13,45 @@ The JOCAS database is maintained by **DARES**, the research office of the French
 The job postings are scraped daily using Python and categorized by location, occupation, and contract type through a machine learning algorithm. The scale of the database is substantial: there is a daily stock of at least 5,000 job offers on specialized websites and 10,000 on generalist websites such as France Travail, formerly Pôle Emploi. In 2024, the dataset contained more than 28 million job offers.
 
 Using the `description_full` variable, we aim to systematically identify job offers that mention non-flexible working hours.
+
+## Figures
+
+### Figure 1. Example of `description_full`
+
+![Figure 1 placeholder](figures/figure1_description_full.png)
+
+### Figure 2. Example of non-flexible job offer
+
+![Figure 2 placeholder](figures/figure2_nonflexible_offer.png)
+
+## 2. A) Sampling Ground Truth Data: Training Set
+
+The ground truth training data was constructed from three CSV files:
+
+- `20200101_offers.csv`
+- `20200102_offers.csv`
+- `20200103_offers.csv`
+
+These files contain tabular data corresponding to web-scraped job advertisements in France for January 1st, 2nd, and 3rd, 2020, respectively. The job offers originate exclusively from the Pôle Emploi API.
+
+The original files are located in the directory `Data/Input_data`. For ease of processing, they were converted into Excel format within the same directory under the following names:
+
+- `day1.xlsx`
+- `day2.xlsx`
+- `day3.xlsx`
+
+Using Stata, we randomly sampled 300 observations from each daily file without replacement. The Stata do-file used for the sampling procedure is available in:
+
+`Codes/Stata_Codes/Sampling_train.do`
+
+The sampled observations were then divided into nine training samples of 100 observations each and saved in:
+
+`Data/Train_data/Train_data_raw`
+
+The organization of the training samples is summarized below:
+
+| Date | Training Samples |
+|---|---|
+| January 1st, 2020 | `sampled_train_1`  `sampled_train_4`  `sampled_train_7` |
+| January 2nd, 2020 | `sampled_train_2`  `sampled_train_5`  `sampled_train_8` |
+| January 3rd, 2020 | `sampled_train_3`  `sampled_train_6`  `sampled_train_9` |
