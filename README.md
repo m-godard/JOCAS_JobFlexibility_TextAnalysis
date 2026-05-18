@@ -12,9 +12,11 @@ The JOCAS database is maintained by **DARES**, the research office of the French
 
 The job postings are scraped daily using Python and categorized by location, occupation, and contract type through a machine learning algorithm. The scale of the database is substantial: there is a daily stock of at least 5,000 job offers on specialized websites and 10,000 on generalist websites such as France Travail, formerly Pôle Emploi. In 2024, the dataset contained more than 28 million job offers.
 
-Using the `description_full` variable, we aim to systematically identify job offers that mention non-flexible working hours.
+This README does not detail how to use the SSP Cloud environment or access the JOCAS database. For these aspects, readers are encouraged to consult the public guide provided by DARES:
 
-## Figures
+[`guide_jocas_public.ipynb`](Codes/Onyxia_Codes/guide_jocas_public.ipynb)
+
+Using the `description_full` variable, we aim to systematically identify job offers that mention non-flexible working hours.
 
 ### Figure 1. Example of `description_full`
 
