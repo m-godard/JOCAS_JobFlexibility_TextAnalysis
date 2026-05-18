@@ -24,7 +24,7 @@ Using the `description_full` variable, we aim to systematically identify job off
 
 ### Figure 2. Example of non-flexible job offer
 
-![Figure 2 placeholder](figures/figure2_nonflexible_offer.png)
+![Figure 2](Figures/figure2_nonflexible_offer.png)
 
 ---
 
