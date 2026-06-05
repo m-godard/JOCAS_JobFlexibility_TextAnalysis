@@ -1,79 +1,82 @@
 # Full Documentation
 
-This document describes the construction of the ground truth datasets, the manual labelling process, and the implementation of the keyword search algorithm used to identify non-flexible work schedules in job advertisements.
+This document describes the construction of the ground-truth datasets, the manual labelling process, and the implementation of the keyword-search algorithm used to identify non-flexible work schedules in job advertisements.
 
-## 2. A) Sampling Ground Truth Data: Training Set
+## 2. Sampling Ground-Truth Data
 
-The ground truth training data was constructed from three CSV files:
+The training and testing datasets were constructed using SSP Cloud to access the JOCAS database.
 
-- [`20200101_offers.csv`](Data/Input_data/20200101_offers.csv)
-- [`20200102_offers.csv`](Data/Input_data/20200102_offers.csv)
-- [`20200103_offers.csv`](Data/Input_data/20200103_offers.csv)
-
-These files contain tabular data corresponding to web-scraped job advertisements in France for January 1st, 2nd, and 3rd, 2020, respectively. The job offers originate exclusively from the Pôle Emploi API.
-
-The original files are located in:
-
-[`Data/Input_data`](Data/Input_data)
-
-For ease of processing, they were converted into Excel format within the same directory under the following names:
-
-- [`day1.xlsx`](Data/Input_data/day1.xlsx)
-- [`day2.xlsx`](Data/Input_data/day2.xlsx)
-- [`day3.xlsx`](Data/Input_data/day3.xlsx)
-
-Using Stata, we randomly sampled 300 observations from each daily file without replacement. The Stata do-file used for the sampling procedure is available here:
-
-[`Sampling_train.do`](Codes/Stata_Codes/Sampling_train.do)
-
-The sampled observations were then divided into nine Excel training samples of 100 observations each and saved in `.xlsx` format in:
-
-[`Data/Train_data/Train_data_raw`](Data/Train_data/Train_data_raw)
-
-The organization of the training samples is summarized below:
-
-| Date | Training Samples |
-|---|---|
-| January 1st, 2020 | `sampled_train_1.xlsx` · `sampled_train_4.xlsx` · `sampled_train_7.xlsx` |
-| January 2nd, 2020 | `sampled_train_2.xlsx` · `sampled_train_5.xlsx` · `sampled_train_8.xlsx` |
-| January 3rd, 2020 | `sampled_train_3.xlsx` · `sampled_train_6.xlsx` · `sampled_train_9.xlsx` |
-
----
-
-## 2. B) Sampling Ground Truth Data: Test Set
-
-The test dataset was constructed using the SSP Cloud to access the JOCAS database.
-
-A total of 600 job offers were randomly sampled from all available job platforms over the 2021–2023 period. The observations were divided into six unique samples of 100 observations each in `.xlsx` format.
+A total of 1,000 job advertisements were randomly sampled from all available job platforms over the 2021–2023 period. Of these, 600 observations were allocated to the training set and 400 to the test set. The sampled observations were then divided into ten Excel files (`.xlsx`), each containing 100 observations.
 
 The temporal distribution of the sampled observations is as follows:
+
+### Training Set
 
 - 32% from 2021
 - 39% from 2022
 - 29% from 2023
 
-The test samples are stored in the personal S3 bucket under:
+### Test Set
 
-[`Data/Test_data/Test_data_raw`](Data/Test_data/Test_data_raw)
+- XX% from 2021
+- XX% from 2022
+- XX% from 2023
 
-with the following filenames:
+## Reconstructing the Datasets
+
+The original sampling procedure is not provided because SSP Cloud has made upstream changes to the JOCAS database since the datasets were first sampled. As a result, rerunning the original sampling notebooks—even with the same random seed—would not reproduce the exact same samples.
+
+To ensure full reproducibility, we instead provide the notebooks `rebuild_train.ipynb` and `rebuild_test.ipynb`, which reconstruct the original datasets from the identifiers of the sampled observations used in this study.
+
+The reconstruction process requires the following files:
+
+- `train_set_ids_labels.csv`
+- `test_set_ids_labels.csv`
+
+These files contain the JOCAS identifier for each sampled observation, together with the manually assigned value of the `flex` variable.
+
+The files are available at:
+
+- [`Data/Input_data/Train_data/train_set_ids_labels.csv`](Data/Input_data/Train_data/train_set_ids_labels.csv)
+- [`Data/Input_data/Test_data/test_set_ids_labels.csv`](Data/Input_data/Test_data/test_set_ids_labels.csv)
+
+In addition, the reconstruction notebooks verify that:
+
+- No duplicate observations exist within the training set.
+- No duplicate observations exist within the test set.
+- No observations overlap between the training and test sets.
+
+The notebooks used for dataset reconstruction are available here:
+
+- [`Codes/rebuild_train.ipynb`](Codes/rebuild_train.ipynb)
+- [`Codes/rebuild_test.ipynb`](Codes/rebuild_test.ipynb)
+
+Once the notebooks have been executed, the reconstructed datasets are stored in the user's S3 bucket under:
+
+- `Data/Input_data/Train_data`
+- `Data/Input_data/Test_data`
+
+### Training Set Files
+
+- `sampled_train_1.xlsx`
+- `sampled_train_2.xlsx`
+- `sampled_train_3.xlsx`
+- `sampled_train_4.xlsx`
+- `sampled_train_5.xlsx`
+- `sampled_train_6.xlsx`
+
+### Test Set Files
 
 - `sampled_test_1.xlsx`
 - `sampled_test_2.xlsx`
 - `sampled_test_3.xlsx`
 - `sampled_test_4.xlsx`
-- `sampled_test_5.xlsx`
-- `sampled_test_6.xlsx`
 
-The Jupyter notebook used for the sampling procedure is available here:
+The figure below summarizes the construction process of the ground-truth dataset.
 
-[`sampling_test.ipynb`](Codes/Onyxia_Codes/sampling_test.ipynb)
+### Figure 3. Ground-Truth Dataset Construction
 
-Lastly, the figure below summarizes the construction process of the ground truth dataset.
-
-### Figure 3. Ground Truth Data
-
-![Figure 3 placeholder](figure3_ground_truth_data.png)
+![Ground-Truth Dataset Construction](figure3_ground_truth_data.png)
 
 ---
 
