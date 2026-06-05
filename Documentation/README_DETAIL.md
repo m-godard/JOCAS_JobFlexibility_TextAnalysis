@@ -22,8 +22,6 @@ The temporal distribution of the sampled observations is as follows:
 - XX% from 2022
 - XX% from 2023
 
-## Reconstructing the Datasets
-
 The original sampling procedure is not provided because SSP Cloud has made upstream changes to the JOCAS database since the datasets were first sampled. As a result, rerunning the original sampling notebooks—even with the same random seed—would not reproduce the exact same samples.
 
 To ensure full reproducibility, we instead provide the notebooks `rebuild_train.ipynb` and `rebuild_test.ipynb`, which reconstruct the original datasets from the identifiers of the sampled observations used in this study.
