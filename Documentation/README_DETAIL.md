@@ -22,7 +22,7 @@ The temporal distribution of the sampled observations is as follows:
 - XX% from 2022
 - XX% from 2023
 
-The original sampling procedure is not provided because SSP Cloud has made upstream changes to the JOCAS database since the datasets were first sampled. As a result, rerunning the original sampling notebooks—even with the same random seed—would not reproduce the exact same samples.
+The original sampling procedure is not provided because SSP Cloud has made upstream changes to the JOCAS database since the datasets were first sampled. As a result, rerunning the original sampling notebooks (even with the same random seed) would not reproduce the exact same samples.
 
 To ensure full reproducibility, we instead provide the notebooks `rebuild_train.ipynb` and `rebuild_test.ipynb`, which reconstruct the original datasets from the identifiers of the sampled observations used in this study.
 
@@ -78,79 +78,21 @@ The figure below summarizes the construction process of the ground-truth dataset
 
 ---
 
-## 3. A) Manually Labelling the Sampled Training Data
+## 3. Manual Labelling of the Ground-Truth Data
 
-Within the directory:
+Once the training and test datasets had been reconstructed, each job advertisement was manually reviewed and annotated.
 
-[`Data/Train_data`](Data/Train_data)
+The annotation process focused on the `description_full` variable, which contains the textual description of the job advertisement. Based on the information provided in this field, a categorical variable named `flex` was assigned to each observation.
 
-the folder:
-
-[`Train_data_raw`](Data/Train_data/Train_data_raw)
-
-contains the sampled training datasets without manual annotations.
-
-The manually labelled versions of these datasets are stored in:
-
-[`Train_data_label`](Data/Train_data/Train_data_label)
-
-The manual annotation process focuses on the variable `description_full`, which is stored as a string variable and contains a short textual description of the job advertisement.
-
-Next to this variable, we created a categorical string variable named `flex`, which takes the following values:
+The `flex` variable takes one of the following values:
 
 | Label | Definition |
 |---|---|
-| `no` | No information regarding the job’s work schedule |
-| `some_flex` | The job advertisement allows a certain degree of autonomy over the work schedule |
-| `no_flex` | The job advertisement specifies a fixed work schedule that employees must follow |
+| `no` | The job advertisement does not provide information regarding the work schedule. |
+| `flex` | The job advertisement indicates that employees have some degree of autonomy or flexibility over their work schedule. |
+| `no_flex` | The job advertisement specifies a fixed work schedule that employees are expected to follow. |
 
-This annotation procedure was repeated for all nine training samples. The labelled datasets were saved in `.xlsx` format in:
-
-[`Data/Train_data/Train_data_label`](Data/Train_data/Train_data_label)
-
-using the naming convention:
-
-`sampled_train_n_notes.xlsx`
-
-where `n` corresponds to the number of the respective training sample.
-
----
-
-## 3. B) Manually Labelling the Sampled Test Data
-
-Within the directory:
-
-[`Data/Test_data`](Data/Test_data)
-
-the folder:
-
-[`Test_data_raw`](Data/Test_data/Test_data_raw)
-
-contains the sampled test datasets without manual annotations.
-
-The manually labelled versions of these datasets are stored in:
-
-[`Test_data_label`](Data/Test_data/Test_data_label)
-
-The manual annotation process focuses on the variable `description_full`, which is stored as a string variable and contains a short textual description of the job advertisement.
-
-Next to this variable, we created a categorical string variable named `flex`, which takes the following values:
-
-| Label | Definition |
-|---|---|
-| `no` | No information regarding the job’s work schedule |
-| `flex` | The job advertisement allows a certain degree of autonomy over the work schedule |
-| `no_flex` | The job advertisement specifies a fixed work schedule that employees must follow |
-
-This annotation procedure was repeated for all six test samples. The labelled datasets were saved in `.xlsx` format in:
-
-[`Data/Test_data/Test_data_label`](Data/Test_data/Test_data_label)
-
-using the naming convention:
-
-`sampled_test_n_notes.xlsx`
-
-where `n` corresponds to the number of the respective test sample.
+This annotation procedure was applied to all 1,000 sampled job advertisements. The resulting labelled datasets were then saved in `.xlsx` format and used as the ground-truth data for the development and evaluation of the keyword-search algorithm.
 
 ---
 
