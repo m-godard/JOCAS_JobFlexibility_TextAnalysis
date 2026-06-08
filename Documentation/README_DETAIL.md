@@ -2,6 +2,8 @@
 
 This document describes the construction of the ground-truth datasets, the manual labelling process, and the implementation of the keyword-search algorithm used to identify non-flexible work schedules in job advertisements.
 
+---
+
 ## 2. Sampling Ground-Truth Data
 
 The training and testing datasets were constructed using SSP Cloud to access the JOCAS database.
