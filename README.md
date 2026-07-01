@@ -2,7 +2,11 @@
 
 ## 1. Introduction
 
-This README documents the steps and methodology used to construct a keyword search algorithm. Its purpose is to make the workflow transparent and reproducible, and to help readers understand how to build a similar algorithm.
+This README documents the steps and methodology used to construct a keyword search algorithm. Its purpose is to make the workflow transparent and reproducible, and to help readers understand how to build a similar algorithm. 
+
+The notebook below applies the final keyword algorithm to the full dataset and reports its performance on the public test dataset:
+
+[`keyword_full.ipynb`](Codes/Onyxia_Codes/keyword_full.ipynb)
 
 The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that prospective employees must follow a given work schedule that they cannot determine themselves.
 
