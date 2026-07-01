@@ -6,7 +6,7 @@ This README documents the steps and methodology used to construct a keyword sear
 
 The notebook below applies the final keyword algorithm to the full dataset and reports its performance on the public test dataset:
 
-[`keyword_full.ipynb`](Codes/Onyxia_Codes/keyword_full.ipynb)
+[`keyword_full.ipynb`](Codes/keyword_full.ipynb)
 
 The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that prospective employees must follow a given work schedule that they cannot determine themselves.
 
@@ -18,7 +18,7 @@ The job postings are scraped daily using Python and categorized by location, occ
 
 This README does not detail how to use the SSP Cloud environment or access the JOCAS database. For these aspects, readers are encouraged to consult the public guide provided by DARES:
 
-[`guide_jocas_public.ipynb`](Codes/Onyxia_Codes/guide_jocas_public.ipynb)
+[`guide_jocas_public.ipynb`](Codes/guide_jocas_public.ipynb)
 
 Using the `description_full` variable, we aim to systematically identify job offers that mention non-flexible working hours.
 
@@ -29,6 +29,10 @@ Using the `description_full` variable, we aim to systematically identify job off
 ### Figure 2. Example of non-flexible job offer
 
 ![Figure 2](Documentation/figure2_nonflexible_offer.png)
+
+## Figure 3. Step by step guide for cloning the repository
+
+Once you have created an account on Onyxia - SSP cloud Datalab : https://datalab.sspcloud.fr/ follow these instructions : 
 
 ## Full Documentation
 
