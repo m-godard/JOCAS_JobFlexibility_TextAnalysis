@@ -81,7 +81,7 @@ apec_2023-06-01_7079,no
 hellowork_production_gestion_2023-06-01_4315,no
 meteojob_2023-06-07_3326,no_flex
 jobintree_2023-06-15_14057,no
-hellowork_services_pers_entreprises_2023-08-05_54,flex
+hellowork_services_pers_entreprises_2023-08-05_54,no_flex
 jobintree_2023-08-07_9803,no
 hellowork_marketing_com_graphisme_2023-08-10_216,no
 jobintree_2023-08-11_27577,flex
@@ -252,11 +252,11 @@ apec_2022-06-15_11332,no
 api_poleemploi_2022-06-15_71898,no
 keljob_2022-06-21_943,no
 meteojob_2022-06-28_14332,no
-api_poleemploi_2022-06-28_38008,flex
+api_poleemploi_2022-06-28_38008,no_flex
 hellowork_marketing_com_graphisme_2022-07-22_368,no
 api_poleemploi_2022-07-31_23571,no
 jobintree_2022-08-01_6842,no_flex
-hellowork_logistique_metiers_transport_2022-08-10_603,no
+hellowork_logistique_metiers_transport_2022-08-10_603,no_flex
 cadremploi_2022-08-17_167,no
 hellowork_dir_management_resp_2022-09-03_495,no_flex
 api_poleemploi_2022-09-12_801,no_flex
@@ -284,7 +284,7 @@ hellowork_bureau_etude_r_d_2023-04-06_712,no
 jobintree_2023-06-07_63736,no
 meteojob_2023-06-28_9414,no_flex
 apec_2023-07-17_9390,no
-jobintree_2023-07-19_31817,no
+jobintree_2023-07-19_31817,no_flex
 api_poleemploi_2023-07-23_9502,no
 hellowork_compta_gestion_finance_audit_2023-07-25_344,no
 jobintree_2023-08-09_16446,no
@@ -333,12 +333,12 @@ REGIONSJOB_RHONEALPES_2021-11-17_12717,no
 API_POLEEMPLOI_2021-12-20_10474,no_flex
 METEOJOB_2021-12-23_4489,no
 API_POLEEMPLOI_2021-12-24_3867,no
-API_POLEEMPLOI_2021-12-29_17071,no
+API_POLEEMPLOI_2021-12-29_17071,no_flex
 CADREMPLOI_2022-01-11_1204,no
 APEC_2022-01-20_2898,no
 JOBINTREE_2022-02-04_63257,no
 METEOJOB_2022-02-05_15820,flex
-API_POLEEMPLOI_2022-02-10_20323,no
+API_POLEEMPLOI_2022-02-10_20323,no_flex
 JOBINTREE_2022-02-11_15392,no
 CADREO_2022-02-14_1820,no
 API_POLEEMPLOI_2022-02-24_10640,no
@@ -399,7 +399,7 @@ jobintree_2023-11-25_20340,no
 hellowork_dir_management_resp_2023-11-28_2250,no
 cadremploi_2023-12-05_451,flex
 hellowork_bureau_etude_r_d_2023-12-29_41449,no
-JOBINTREE_2021-01-30_9715,no
+JOBINTREE_2021-01-30_9715,no_flex
 JOBINTREE_2021-02-23_2518,no
 REGIONSJOB_OUEST_2021-03-05_2151,no
 API_POLEEMPLOI_2021-03-16_1658,no
@@ -458,7 +458,7 @@ api_poleemploi_2022-07-14_1948,no
 meteojob_2022-08-10_5659,no
 hellowork_commercial_particulier_2022-08-12_4036,no
 api_poleemploi_2022-08-12_43213,no
-api_poleemploi_2022-08-27_4969,flex
+api_poleemploi_2022-08-27_4969,no_flex
 jobintree_2022-09-03_15452,no_flex
 jobintree_2022-09-17_6045,no_flex
 jobintree_2022-10-07_14729,no
@@ -498,7 +498,7 @@ jobintree_2023-11-29_54466,flex
 apec_2023-12-11_11495,no
 jobintree_2023-12-13_22451,flex
 apec_2023-12-14_1133,no
-jobintree_2023-12-21_9795,no
+jobintree_2023-12-21_9795,no_flex
 API_POLEEMPLOI_2021-01-06_12319,no
 METEOJOB_2021-02-05_3487,no_flex
 API_POLEEMPLOI_2021-02-05_11897,no_flex
