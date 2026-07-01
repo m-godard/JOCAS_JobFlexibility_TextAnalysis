@@ -30,9 +30,11 @@ Using the `description_full` variable, we aim to systematically identify job off
 
 ![Figure 2](Documentation/figure2_nonflexible_offer.png)
 
-## Figure 3. Step by step guide for cloning the repository
+## Figure 3. Step-by-step guide to cloning the repository
 
-Once you have created an account on Onyxia - SSP cloud Datalab : https://datalab.sspcloud.fr/ follow these instructions : 
+After creating an account on the [Onyxia SSP Cloud Datalab](https://datalab.sspcloud.fr/), follow the steps below to clone the repository:
+
+![Figure 3](Documentation/figure3_guide.png)
 
 ## Full Documentation
 
