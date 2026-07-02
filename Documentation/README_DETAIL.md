@@ -116,7 +116,7 @@ The training and calibration procedure is implemented in:
 
 [`keyword_train.ipynb`](Codes/keyword_train.ipynb)
 
-As part of the calibration process, the algorithm was run twice on the labelled training dataset: once using the initial keyword specification; and once using the revised keyword specification.
+As part of the calibration process, the algorithm was run twice on the labelled training dataset: once using the initial keyword specification and once using the revised keyword specification.
 
 This allowed us to evaluate whether incremental modifications improved classification performance.
 
