@@ -92,21 +92,21 @@ This annotation procedure was applied to all 1,000 sampled job advertisements. T
 
 ---
 
-## 4. Running the Keyword Search Algorithm
+## 4. Running the Keyword-Search Algorithm
 
-On the SSP Cloud, we built a keyword search algorithm. The algorithm uses regular expressions to identify job advertisements mentioning non-flexible work schedules. Although the manual annotation process includes the category `flex`, the objective of the algorithm is specifically to identify observations labelled as `no_flex`. 
+On SSP Cloud, we implemented a keyword-search algorithm to identify job advertisements mentioning non-flexible work schedules. Although the manual annotation distinguishes between `no`, `flex`, and `no_flex`, the algorithm is designed specifically to detect observations labelled as `no_flex`.
 
-Firstly, we preprocess the textual information by putting everything in lower caps and removing blank spaces and faulty expressions. Then, we use two sorts of regular expressions techniques, firstly a strict exact keyword matching regular expressions technique and a fuzzy regular expressions technique for approximate matching. The fuzzy technique uses the Levenshtein distance of < 5 and we compare the expression found by the algorithm to a corresponding keyword and flag it or not if the difference between the two expressions falls into the levenshtein distance or not. Lastly, we also include a list of exclusion keywords, whereby if the keyword falls to close to a flagged regular expression, then we consider the expression as a false positive and do not flag it. 
+We first preprocess the job-advertisement text by converting it to lowercase, removing blank spaces, and correcting recurrent encoding issues. The algorithm then combines two keyword-search strategies. The first is a strict regular-expression search, which detects exact keyword patterns. The second is a fuzzy matching procedure, which allows approximate matches based on Levenshtein distance. A match is flagged only when the detected expression is sufficiently close to the corresponding reference keyword. Finally, we apply exclusion rules: when an exclusion keyword appears too close to a flagged expression, the match is treated as a false positive and is not flagged.
 
-As part of the calibration process, the algorithm was run twice on the labelled training datasets. To evaluate whether marginal modifications improved classification performance. The corresponding output files for each training sample were saved on our S3 bucket. 
+As part of the calibration process, the algorithm was run twice on the labelled training dataset: once using the initial keyword specification and once using the revised specification. This allowed us to evaluate whether marginal modifications improved classification performance.
 
 [`Data/Temp_data/Train`](Data/Temp_data/Train)
 
 under the naming convention:
 
-`sample_train_n_onyxia.xlsx`
+`sampled_train_n_onyxia.xlsx`
 
-Here are the performance results of the train dataset : 
+The performance metrics were computed once on the full 600-observation training sample, separately for the initial and revised keyword specifications.
 
 Then as part of the evaluation procedure, the algorithm was run on the labelled test datasets.The resulting output files for each test sample were saved on our S3 bucket:
 
@@ -114,9 +114,9 @@ Then as part of the evaluation procedure, the algorithm was run on the labelled 
 
 under the naming convention:
 
-`sample_test_n_onyxia.xlsx`
+`sampled_test_n_onyxia.xlsx`
 
-Here are the performance results of the test dataset : 
+The performance metrics were computed once on the full 400-observation test sample, using the final keyword specification.
 
 Lastly, the keyword search algorithm was adapted to process the full JOCAS dataset covering the years 2021, 2022, and 2023. The algorithm was subsequently applied to the complete JOCAS dataset for all job advertisements published between 2021 and 2023. 
 
