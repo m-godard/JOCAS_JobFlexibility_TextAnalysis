@@ -154,6 +154,14 @@ Classification performance was evaluated on the complete **400-observation test 
 
 `keyword_metrics_test.xlsx`
 
+The overall classification performance of the keyword-search algorithm is summarized below.
+
+| Dataset | Specification | Accuracy | Precision | Recall | F1-score |
+|:--------|:-------------|---------:|----------:|--------:|---------:|
+| Training | Initial | 98.50% | 98.41% | 94.66% | 96.50% |
+| Training | Revised | 98.50% | 98.41% | 94.66% | 96.50% |
+| Test | Final | 87.50% | 97.67% | 63.64% | 77.06% |
+
 ---
 
 ### 4.4 Application to the Full JOCAS Database
