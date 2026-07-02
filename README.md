@@ -2,13 +2,27 @@
 
 ## 1. Introduction
 
-This README documents the steps and methodology used to construct a keyword search algorithm. Its purpose is to make the workflow transparent and reproducible, and to help readers understand how to build a similar algorithm. 
+This repository documents the methodology used to develop a keyword-search algorithm for identifying non-flexible work schedules in online job advertisements. Its purpose is to make the workflow transparent and reproducible, and to provide a guide for building a similar algorithm. 
 
-The notebook below applies the final keyword algorithm to the full dataset and reports its performance on the public test dataset:
+The notebook below implements the final keyword-search algorithm, applies it to the full JOCAS dataset, and reports its performance on the public test dataset:
 
 [`keyword_full.ipynb`](Codes/keyword_full.ipynb)
 
-The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that prospective employees must follow a given work schedule that they cannot determine themselves.
+Detailed documentation of the methodology, data construction, annotation procedure, and implementation is available in:
+
+[`README_DETAIL.md`](Documentation/README_DETAIL.md)
+
+The performance of the final keyword-search algorithm on the public test dataset is summarized below.
+
+| Dataset | Specification | Accuracy | Precision | Recall | F1-score |
+|:--------|:-------------|---------:|----------:|--------:|---------:|
+| Test | Final | 87.50% | 97.67% | 63.64% | 77.06% |
+
+### Graph 1. Correlation Measure
+
+![Graph 1](Documentation/Graph1.png)
+
+The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that employees are expected to follow a predefined work schedule over which they have little or no control.
 
 To do this, we use information from the **JOCAS database**, in particular the variable `description_full`, which contains the full text description of each job posting.
 
@@ -20,13 +34,13 @@ This README does not detail how to use the SSP Cloud environment or access the J
 
 [`guide_jocas_public.ipynb`](Codes/guide_jocas_public.ipynb)
 
-Using the `description_full` variable, we aim to systematically identify job offers that mention non-flexible working hours.
+Using the `description_full` variable, the keyword-search algorithm systematically identifies job advertisements that mention non-flexible work schedules.
 
 ### Figure 1. Example of `description_full`
 
 ![Figure 1](Documentation/figure1_description_full.png)
 
-### Figure 2. Example of non-flexible job offer
+### Figure 2. Example of a non-flexible job advertisement
 
 ![Figure 2](Documentation/figure2_nonflexible_offer.png)
 
@@ -35,9 +49,3 @@ Using the `description_full` variable, we aim to systematically identify job off
 After creating an account on the [Onyxia SSP Cloud Datalab](https://datalab.sspcloud.fr/), follow the steps below to clone the repository:
 
 ![Figure 3](Documentation/figure3_guide.png)
-
-## Full Documentation
-
-For the complete methodology, data construction process, manual labelling procedure, and implementation details, see:
-
-[Full Documentation](Documentation/README_DETAIL.md)
