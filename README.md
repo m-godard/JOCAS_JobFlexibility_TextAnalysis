@@ -18,9 +18,9 @@ The performance of the final keyword-search algorithm on the public test dataset
 |:--------|:-------------|---------:|----------:|--------:|---------:|
 | Test | Final | 87.50% | 97.67% | 63.64% | 77.06% |
 
-### Graph 1. Correlation Measure
+### Figure 1. Correlation Measure
 
-![Graph 1](Documentation/Graph1.png)
+![Figure 1](Documentation/Graph1.png)
 
 The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that employees are expected to follow a predefined work schedule over which they have little or no control.
 
@@ -36,16 +36,16 @@ This README does not detail how to use the SSP Cloud environment or access the J
 
 Using the `description_full` variable, the keyword-search algorithm systematically identifies job advertisements that mention non-flexible work schedules.
 
-### Figure 1. Example of `description_full`
+### Figure 2. Example of `description_full`
 
-![Figure 1](Documentation/figure1_description_full.png)
+![Figure 2](Documentation/figure2_description_full.png)
 
-### Figure 2. Example of a non-flexible job advertisement
+### Figure 3. Example of a non-flexible job advertisement
 
-![Figure 2](Documentation/figure2_nonflexible_offer.png)
+![Figure 3](Documentation/figure3_nonflexible_offer.png)
 
-## Figure 3. Step-by-step guide to cloning the repository
+## Figure 4. Step-by-step guide to cloning the repository
 
 After creating an account on the [Onyxia SSP Cloud Datalab](https://datalab.sspcloud.fr/), follow the steps below to clone the repository:
 
-![Figure 3](Documentation/figure3_guide.png)
+![Figure 4](Documentation/figure3_guide.png)
