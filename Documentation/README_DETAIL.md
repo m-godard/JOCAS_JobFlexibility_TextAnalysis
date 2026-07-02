@@ -72,12 +72,6 @@ Once the notebooks have been executed, the reconstructed datasets are stored in 
 - `sampled_test_3.xlsx`
 - `sampled_test_4.xlsx`
 
-The figure below summarizes the construction process of the ground-truth dataset.
-
-### Figure 3. Ground-Truth Dataset Construction
-
-![Ground-Truth Dataset Construction](figure3_ground_truth_data.png)
-
 ---
 
 ## 3. Manual Labelling of the Ground-Truth Data
