@@ -6,7 +6,7 @@ This document describes the construction of the ground-truth datasets, the manua
 
 ## 2. Sampling Ground-Truth Data
 
-The training and testing datasets were constructed using SSP Cloud to access the JOCAS database.
+The training and test datasets were constructed using SSP Cloud to access the JOCAS database.
 
 A total of 1,000 job advertisements were randomly sampled from all available job platforms over the 2021–2023 period. Of these, 600 observations were allocated to the training set and 400 to the test set. The sampled observations were then divided into ten Excel files (`.xlsx`), each containing 100 observations.
 
@@ -83,11 +83,13 @@ The `flex` variable takes one of the following values:
 
 | Label | Definition |
 |---|---|
-| `no` | The job advertisement does not provide information regarding the work schedule. |
-| `flex` | The job advertisement indicates that employees have some degree of autonomy or flexibility over their work schedule. |
-| `no_flex` | The job advertisement specifies a fixed work schedule that employees are expected to follow. |
+| `no` | The job advertisement does not provide any information regarding the organization of working hours or the employee's work schedule. |
+| `flex` | The job advertisement indicates that employees have some degree of autonomy or flexibility in determining their working hours or work schedule. |
+| `no_flex` | The job advertisement specifies that employees are expected to follow a predefined work schedule. This includes fixed working hours, rotating schedules, shift work, day or night work, split shifts, predefined availability windows, or on-call periods during which employees are required to be available. |
 
-This annotation procedure was applied to all 1,000 sampled job advertisements. The resulting labelled datasets were then saved in `.xlsx` format and used as the ground-truth data for the development and evaluation of the keyword-search algorithm.
+The `no_flex` category focuses on the existence of predefined working hours rather than the possibility of choosing a schedule in advance. Consequently, advertisements describing fixed shifts, rotating schedules (e.g., 2×8 or 3×8), day or night work, split shifts, predefined availability windows (morning, afternoon, evening), or on-call duties are classified as `no_flex`. Conversely, simply mentioning the days worked, without specifying working hours or scheduling constraints, is not sufficient for an advertisement to receive the `no_flex` label.
+
+This annotation procedure was applied to all **1,000** sampled job advertisements. The resulting labelled datasets constitute the ground-truth data used to develop and evaluate the keyword-search algorithm.
 
 ---
 
@@ -97,7 +99,7 @@ This annotation procedure was applied to all 1,000 sampled job advertisements. T
 
 We implemented the keyword-search algorithm on SSP Cloud to identify job advertisements mentioning non-flexible work schedules. Although the manual annotation distinguishes between `no`, `flex`, and `no_flex`, the algorithm is designed specifically to identify observations labelled as `no_flex`.
 
-The algorithm first preprocesses the job-advertisement text by converting it to lowercase, removing blank spaces, and correcting recurrent encoding issues.
+The algorithm begins by preprocessing the job-advertisement text, converting it to lowercase, removing blank spaces, and correcting recurrent encoding issues.
 
 It then combines two complementary search strategies:
 
@@ -136,11 +138,11 @@ Classification performance was evaluated on the complete **600-observation train
 
 ### 4.3 Evaluation on the Test Dataset
 
-The notebook below serves two purposes: it evaluates the final keyword-search algorithm on the labelled test dataset and then applies the validated algorithm to the full JOCAS database.
+The notebook below serves two purposes. First, it evaluates the final keyword-search algorithm on the labelled test dataset. It is then used to apply the validated algorithm to the complete JOCAS database.
 
 [`keyword_full.ipynb`](Codes/keyword_full.ipynb)
 
-The final version of the keyword-search algorithm was then applied to the labelled test dataset.
+The final version of the keyword-search algorithm was applied to the labelled test dataset.
 
 For each test input file, the notebook produces an output file containing the predicted labels, the detected expressions, the exclusion diagnostics, and the classification results. These processed test files are stored in the S3 bucket:
 
@@ -154,7 +156,7 @@ Classification performance was evaluated on the complete **400-observation test 
 
 `keyword_metrics_test.xlsx`
 
-The overall classification performance of the keyword-search algorithm is summarized below.
+**Overall classification performance**
 
 | Dataset | Specification | Accuracy | Precision | Recall | F1-score |
 |:--------|:-------------|---------:|----------:|--------:|---------:|
@@ -166,7 +168,7 @@ The overall classification performance of the keyword-search algorithm is summar
 
 ### 4.4 Application to the Full JOCAS Database
 
-After validation on the test dataset, the same notebook is used to apply the final keyword-search algorithm to the complete JOCAS database covering the years **2021–2023**.
+After validation on the test dataset, the same notebook is used to apply the validated keyword-search algorithm to the complete JOCAS database covering the years **2021–2023**.
 
 [`keyword_full.ipynb`](Codes/keyword_full.ipynb)
 
