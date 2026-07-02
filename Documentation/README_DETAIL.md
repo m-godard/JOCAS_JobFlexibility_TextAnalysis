@@ -20,9 +20,8 @@ The temporal distribution of the sampled observations is as follows:
 
 ### Test Set
 
-- XX% from 2021
-- XX% from 2022
-- XX% from 2023
+- 50% from 2022
+- 50% from 2023
 
 The original sampling procedure is not provided because SSP Cloud has made upstream changes to the JOCAS database since the datasets were first sampled. As a result, rerunning the original sampling notebooks (even with the same random seed) would not reproduce the exact same samples.
 
