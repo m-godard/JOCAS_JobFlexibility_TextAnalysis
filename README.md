@@ -48,4 +48,4 @@ Using the `description_full` variable, the keyword-search algorithm systematical
 
 After creating an account on the [Onyxia SSP Cloud Datalab](https://datalab.sspcloud.fr/), follow the steps below to clone the repository:
 
-![Figure 4](Documentation/figure3_guide.png)
+![Figure 4](Documentation/figure4_guide.png)
