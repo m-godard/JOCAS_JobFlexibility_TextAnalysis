@@ -22,7 +22,7 @@ The performance of the final keyword-search algorithm on the test dataset (see >
 
 ![Figure 1](Documentation/Graph1.png)
 
-This Figure shows 
+**This Figures shows...**
 
 The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that employees are expected to follow a predefined work schedule over which they have little or no control. Jobs in which employees have some flexibility in choosing their work schedule ex ante, but no flexibility once that schedule has been set, are also classified as having a **non-flexible work schedule** (e.g., the French 3*8 shift system).
 
