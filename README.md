@@ -2,7 +2,7 @@
 
 ## 1. Introduction
 
-This repository develops a keyword-search algorithm to identify non-flexible work schedules in online job advertisements. Its purpose is to document the methodology used to develop this algorithm, to make the workflow transparent and reproducible, and to provide a guide for building a similar algorithm. 
+This repository develops a keyword-search algorithm to identify non-flexible work schedules in French online job advertisements (JOCAS database). Its purpose is to document the methodology used to develop this algorithm, to make the workflow transparent and reproducible, and to provide a guide for building a similar algorithm. 
 
 The notebook below implements the final keyword-search algorithm on the full JOCAS dataset and assesses its performance. Performance is evaluated using a test dataset in which we hand-labeled job advertisements according to whether they advertise non-flexible work schedules.
 
