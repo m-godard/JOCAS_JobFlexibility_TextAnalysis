@@ -2,9 +2,9 @@
 
 ## 1. Introduction
 
-This repository documents the methodology used to develop a keyword-search algorithm for identifying non-flexible work schedules in online job advertisements. Its purpose is to make the workflow transparent and reproducible, and to provide a guide for building a similar algorithm. 
+This repository develops a keyword-search algorithm to identify non-flexible work schedules in online job advertisements. Its purpose is to make the workflow transparent and reproducible, and to provide a guide for building a similar algorithm. 
 
-The notebook below implements the final keyword-search algorithm, applies it to the full JOCAS dataset, and reports its performance on the public test dataset:
+The notebook below implements the final keyword-search algorithm on the full JOCAS dataset. Performance is evaluated using a test dataset in which we hand-labeled job advertisements according to whether they advertise non-flexible work schedules.
 
 [`keyword_full.ipynb`](Codes/keyword_full.ipynb)
 
@@ -12,7 +12,7 @@ Detailed documentation of the methodology, data construction, annotation procedu
 
 [`README_DETAIL.md`](Documentation/README_DETAIL.md)
 
-The performance of the final keyword-search algorithm on the public test dataset is summarized below.
+The performance of the final keyword-search algorithm on the test dataset (available in > Data) is summarized below.
 
 | Dataset | Specification | Accuracy | Precision | Recall | F1-score |
 |:--------|:-------------|---------:|----------:|--------:|---------:|
@@ -22,7 +22,7 @@ The performance of the final keyword-search algorithm on the public test dataset
 
 ![Figure 1](Documentation/Graph1.png)
 
-The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that employees are expected to follow a predefined work schedule over which they have little or no control.
+The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that employees are expected to follow a predefined work schedule over which they have little or no control. Jobs in which employees have some flexibility in choosing their work schedule ex ante, but no flexibility once that schedule has been set, are also classified as having a **non-flexible work schedule** (e.g., the French 3*8 shift system).
 
 To do this, we use information from the **JOCAS database**, in particular the variable `description_full`, which contains the full text description of each job posting.
 
