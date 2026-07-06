@@ -23,19 +23,6 @@ Data/Input_data/*
 !Data/Input_data/Train_data/train_set_ids_labels.csv
 !Data/Input_data/Test_data/test_set_ids_labels.csv
 
-# Temporary train/test outputs
-Data/Temp_data/Train/*
-Data/Temp_data/Test/*
-
-# Large yearly text analysis outputs
-Data/Output_data/Text_analysis_data/Text_analysis_2021/*
-Data/Output_data/Text_analysis_data/Text_analysis_2022/*
-Data/Output_data/Text_analysis_data/Text_analysis_2023/*
-
-# Keep folder structure in Git
-!Data/Temp_data/Train/.gitkeep
-!Data/Temp_data/Test/.gitkeep
-
-!Data/Output_data/Text_analysis_data/Text_analysis_2021/.gitkeep
-!Data/Output_data/Text_analysis_data/Text_analysis_2022/.gitkeep
-!Data/Output_data/Text_analysis_data/Text_analysis_2023/.gitkeep
+# Generated temporary and output data
+Data/Temp_data/
+Data/Output_data/
