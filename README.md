@@ -12,7 +12,7 @@ Detailed documentation of the methodology, data construction, annotation procedu
 
 [`README_DETAIL.md`](Documentation/README_DETAIL.md)
 
-The performance of the final keyword-search algorithm on the test dataset (available in > Data) is summarized below.
+The performance of the final keyword-search algorithm on the test dataset (see > Data) is summarized below.
 
 | Dataset | Specification | Accuracy | Precision | Recall | F1-score |
 |:--------|:-------------|---------:|----------:|--------:|---------:|
@@ -21,6 +21,8 @@ The performance of the final keyword-search algorithm on the test dataset (avail
 ### Figure 1. Correlation Measure
 
 ![Figure 1](Documentation/Graph1.png)
+
+This Figure shows 
 
 The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that employees are expected to follow a predefined work schedule over which they have little or no control. Jobs in which employees have some flexibility in choosing their work schedule ex ante, but no flexibility once that schedule has been set, are also classified as having a **non-flexible work schedule** (e.g., the French 3*8 shift system).
 
