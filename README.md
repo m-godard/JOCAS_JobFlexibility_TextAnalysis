@@ -12,7 +12,7 @@ Detailed documentation on how the notebook works as well as the methodology, dat
 
 [`README_DETAIL.md`](Documentation/README_DETAIL.md)
 
-The performance of the final keyword-search algorithm on the test dataset (see > Data) is summarized below.
+The performance of the final keyword-search algorithm on the test dataset (found in [`test_set_ids_labels.csv`](Data/Input_data/Test_data/test_set_ids_labels.csv) is summarized below.
 
 | Dataset | Specification | Accuracy | Precision | Recall | F1-score |
 |:--------|:-------------|---------:|----------:|--------:|---------:|
