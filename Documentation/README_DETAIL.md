@@ -97,7 +97,7 @@ This annotation procedure was applied to all **1,000** sampled job advertisement
 
 ### 4.1 Algorithm Overview
 
-We implemented the keyword-search algorithm on SSP Cloud to identify job advertisements mentioning non-flexible work schedules. Although the manual annotation distinguishes between `no`, `flex`, and `no_flex`, the algorithm is designed specifically to identify observations labelled as `no_flex`.
+The keyword-search algorithm was implemented on SSP Cloud to identify job advertisements mentioning non-flexible work schedules. Although the manual annotation distinguishes between `no`, `flex`, and `no_flex`, the algorithm is designed specifically to identify observations labelled as `no_flex`.
 
 The algorithm begins by preprocessing the job-advertisement text, converting it to lowercase, removing blank spaces, and correcting recurrent encoding issues.
 
@@ -112,15 +112,13 @@ Finally, the algorithm applies a set of exclusion rules. Whenever an exclusion k
 
 ---
 
-### 4.2 Training and Calibration
+### 4.2 Calibration and Evaluation on the Ground-Truth Data
 
-The training and calibration procedure is implemented in:
+The calibration and evaluation procedure is implemented in:
 
-[`keyword_train.ipynb`](Codes/keyword_train.ipynb)
+[`keyword_calibration.ipynb`](Codes/keyword_calibration.ipynb)
 
-As part of the calibration process, the algorithm was run twice on the labelled training dataset: once using the initial keyword specification and once using the revised keyword specification.
-
-This allowed us to evaluate whether incremental modifications improved classification performance.
+The notebook processes both the labelled **training and test datasets**. On the training sample, the algorithm is run using both the initial and revised keyword specifications to assess whether incremental modifications improve classification performance. The final revised specification is then evaluated on the labelled test dataset to measure its out-of-sample performance.
 
 For each training input file, the notebook produces an output file containing the predicted labels, the detected expressions, the exclusion diagnostics, and the classification results. These processed training files are stored in our S3 bucket:
 
@@ -134,15 +132,9 @@ Classification performance was evaluated on the complete **600-observation train
 
 `keyword_metrics_train.xlsx`
 
----
+#### Evaluation on the Test Dataset
 
-### 4.3 Evaluation on the Test Dataset
-
-The notebook below serves two purposes. First, it evaluates the final keyword-search algorithm on the labelled test dataset. It is then used to apply the validated algorithm to the complete JOCAS database.
-
-[`keyword_full.ipynb`](Codes/keyword_full.ipynb)
-
-The final version of the keyword-search algorithm was applied to the labelled test dataset.
+The same notebook then applies the final revised keyword specification to the labelled test dataset.
 
 For each test input file, the notebook produces an output file containing the predicted labels, the detected expressions, the exclusion diagnostics, and the classification results. These processed test files are stored in the S3 bucket:
 
@@ -152,7 +144,7 @@ using the naming convention:
 
 `sampled_test_n_onyxia.xlsx`
 
-Classification performance was evaluated on the complete **400-observation test sample** using the final keyword specification. The corresponding performance metrics are saved in the same directory as:
+Classification performance was evaluated on the complete **400-observation test sample** using the final revised keyword specification. The corresponding performance metrics are saved in the same directory as:
 
 `keyword_metrics_test.xlsx`
 
@@ -162,15 +154,17 @@ Classification performance was evaluated on the complete **400-observation test 
 |:--------|:-------------|---------:|----------:|--------:|---------:|
 | Training | Initial | 98.50% | 98.41% | 94.66% | 96.50% |
 | Training | Revised | 98.50% | 98.41% | 94.66% | 96.50% |
-| Test | Final | 87.50% | 97.67% | 63.64% | 77.06% |
+| Test | Final Revised | 87.50% | 97.67% | 63.64% | 77.06% |
 
 ---
 
-### 4.4 Application to the Full JOCAS Database
+### 4.3 Application to the Full JOCAS Database
 
-After validation on the test dataset, the same notebook is used to apply the validated keyword-search algorithm to the complete JOCAS database covering the years **2021–2023**.
+After calibration and validation on the ground-truth datasets, the final keyword-search algorithm is applied to the complete JOCAS database covering the years **2021–2023** using the notebook:
 
-[`keyword_full.ipynb`](Codes/keyword_full.ipynb)
+[`keyword_algo.ipynb`](Codes/keyword_algo.ipynb)
+
+The notebook applies the validated keyword-search algorithm to the complete JOCAS database and exports the resulting output files.
 
 Because each monthly dataset contains several million job advertisements, the algorithm was executed separately for each month of each year.
 
@@ -186,7 +180,7 @@ These folders are located within:
 
 The output files are saved in `.csv` format using the naming convention:
 
-`text_analysis_202n_mois_j`
+`text_analysis_202n_mois_j.csv`
 
 where:
 
