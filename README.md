@@ -2,9 +2,9 @@
 
 ## 1. Introduction
 
-This repository presents a keyword-search algorithm for identifying non-flexible work schedules in French online job advertisements from the JOCAS database. It documents the methodology, provides a transparent and reproducible workflow, and serves as a guide for developing similar keyword-search algorithms.
+This repository presents a keyword-search algorithm for identifying non-flexible work schedules in French online job advertisements from the **JOCAS database**. It documents the methodology, provides a transparent and reproducible workflow, and serves as a guide for developing similar keyword-search algorithms.
 
-The repository's main notebook implements the final keyword-search algorithm on the full JOCAS dataset.
+The repository's main notebook implements the final keyword-search algorithm on the full **JOCAS dataset**.
 
 [`keyword_algo.ipynb`](Codes/keyword_algo.ipynb)
 
@@ -20,7 +20,7 @@ The performance of the final keyword-search algorithm on the test dataset (avail
 
 ![Figure 1](Documentation/Graph1.png)
 
-This figure shows the correlation between the direct measure of non-flexible work schedules obtained from the 2019 Enquête Conditions de Travail (ECT) and the predicted measure produced by the JOCAS text-classification algorithm. Each observation corresponds to a ROME occupation code. The x-axis reports the share of workers with non-flexible work schedules in the ECT survey, while the y-axis reports the share of job advertisements classified by the algorithm as having non-flexible work schedules in the JOCAS data.
+This figure shows the correlation between the direct measure of non-flexible work schedules obtained from the **2019 Enquête Conditions de Travail (ECT)** and the predicted measure produced by the **JOCAS text-classification algorithm**. Each observation corresponds to a **ROME occupation code**. The x-axis reports the share of workers with non-flexible work schedules in the ECT survey, while the y-axis reports the share of job advertisements classified by the algorithm as having non-flexible work schedules in the JOCAS data.
 
 The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that employees are expected to follow a predefined work schedule over which they have little or no control. Jobs in which employees can choose their work schedule initially, but have no flexibility once it has been set, are also classified as having a non-flexible work schedule (e.g., the French 3×8 shift system).
 
@@ -30,7 +30,7 @@ The JOCAS database is maintained by **DARES**, the statistical and research depa
 
 Job postings are scraped daily using Python and classified by location, occupation, and contract type using a machine learning algorithm. The scale of the database is substantial: there is a daily stock of at least 5,000 job offers on specialized websites and 10,000 on generalist websites such as France Travail, formerly Pôle Emploi. In 2024, the dataset contained more than 28 million job offers.
 
-This README does not describe how to use the SSP Cloud environment or access the JOCAS database. For these aspects, readers are encouraged to consult the public guide provided by DARES:
+This README does not describe how to use the **SSP Cloud environment** or access the JOCAS database. For these aspects, readers are encouraged to consult the public guide provided by DARES:
 
 [`guide_jocas_public.ipynb`](Codes/guide_jocas_public.ipynb)
 
