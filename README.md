@@ -16,11 +16,11 @@ The performance of the final keyword-search algorithm on the test dataset (avail
 |:--------|:-------------|---------:|----------:|--------:|---------:|
 | Test | Final | 87.50% | 97.67% | 63.64% | 77.06% |
 
-### Figure 1. Correlation Measure
+### Figure 1. Correlation Between the ECT and JOCAS Measures of Non-Flexible Work Schedules
 
 ![Figure 1](Documentation/Graph1.png)
 
-**This Figures shows...**
+This figure shows the correlation between the direct measure of non-flexible work schedules obtained from the 2019 Enquête Conditions de Travail (ECT) and the predicted measure produced by the JOCAS text-classification algorithm. Each observation corresponds to a ROME occupation code. The x-axis reports the share of workers with non-flexible work schedules in the ECT survey, while the y-axis reports the share of job advertisements classified by the algorithm as having non-flexible work schedules in the JOCAS data.
 
 The objective of this project is to identify job postings that mention **non-flexible work schedules**. We define a job posting as non-flexible when it explicitly states that employees are expected to follow a predefined work schedule over which they have little or no control. Jobs in which employees can choose their work schedule initially, but have no flexibility once it has been set, are also classified as having a non-flexible work schedule (e.g., the French 3×8 shift system).
 
